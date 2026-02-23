@@ -1,0 +1,15 @@
+{
+  "name": "skylite",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @skylite/api & npm run dev -w @skylite/web",
+    "build": "npm run build -w @skylite/api && npm run build -w @skylite/web",
+    "lint": "npm run lint -w @skylite/api && npm run lint -w @skylite/web",
+    "typecheck": "npm run typecheck -w @skylite/api && npm run typecheck -w @skylite/web"
+  }
+}
+

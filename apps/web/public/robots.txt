@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://skylite.example.com/sitemap.xml
+

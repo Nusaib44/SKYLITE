@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #000000; /* Pure Black Background */
+  --fg: #f3f4f6; /* Off-white text */
+  --muted: rgba(243, 244, 246, 0.6);
+  --accent: #e63946; /* SkyLite Red - keeping as a subtle highlight */
+  --bg-card: #0a0a0a;
+  --border: #1f2937; /* Dark Gray border */
+  --border-subtle: #111827;
+  --ring: rgba(230, 57, 70, 0.2);
+  --cta-grad: linear-gradient(135deg, #27272a 0%, #09090b 100%);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 50% -20%, #111827 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, #09090b 0%, transparent 40%);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skylite-cursor {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  transition: width 0.3s, height 0.3s;
+}
+
+.skylite-cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  z-index: 99;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23a)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Wydex-style Card & Grid Utilities */
+.wydex-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wydex-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: #0f0f0f;
+  transform: translateY(-4px);
+}
+
+.glass-nav {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Light Mode Consistency */
+.light body {
+  background: #ffffff;
+  color: #000000;
+}
+
+.light .wydex-card {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.light .glass-nav {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom-color: #e5e7eb;
+}
